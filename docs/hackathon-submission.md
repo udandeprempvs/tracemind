@@ -1,4 +1,4 @@
-# TraceMind — Devpost submission draft
+# TraceMind — Devpost submission
 
 ## Project name
 TraceMind
@@ -47,6 +47,6 @@ TypeScript, Relate, Model Context Protocol, React, Vite, Node.js.
 - [x] Required GitHub topic `relate` verified; recommended `relate-neo4j-hackathon` verified.
 - [x] Finished 1:40 narrated video reviewed.
 - [x] Hosted video URL added to Devpost; project story, technologies and repository link saved.
-- [ ] Project submitted on the specific hackathon's Devpost page.
+- [x] Project submitted to the Relate by Neo4j Hackathon on 11 December 2026.
 
-This file is submission copy and a preparation checklist; it is not a claim that a Devpost entry has been submitted.
+Devpost confirmed “Project submitted!” on 11 December 2026. Project page: https://devpost.com/software/tracemind-8gdoqr
