@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:04,825
+TraceMind gives coding agents evidence-backed memory. Instead of losing the reason behind
+
+2
+00:00:04,825 --> 00:00:09,650
+a fix between sessions, we connect the original finding, correction, validation, and
+
+3
+00:00:09,650 --> 00:00:12,465
+later retrieval in a persistent Relate graph.
+
+4
+00:00:12,465 --> 00:00:17,290
+Judges can clone the public repository, install dependencies, and run the dashboard
+
+5
+00:00:17,290 --> 00:00:22,115
+demo. There are no API keys or separate database servers to configure.
+
+6
+00:00:22,115 --> 00:00:26,940
+The included graph contains one hundred and twenty-one nodes and one hundred
+
+7
+00:00:26,940 --> 00:00:28,549
+and twenty-three directed relationships.
+
+8
+00:00:28,549 --> 00:00:33,374
+Here is the actual running dashboard. The Learning view shows a validated
+
+9
+00:00:33,374 --> 00:00:38,199
+lesson about asynchronous dependencies and side-effect ordering. The correction adds a lifecycle
+
+10
+00:00:38,199 --> 00:00:41,416
+guard before a background worker sends its notification.
+
+11
+00:00:41,416 --> 00:00:46,241
+Expand neighbors to follow the stored relationships. A lesson is derived from
+
+12
+00:00:46,241 --> 00:00:51,066
+a finding, linked to validation, and retrieved by later tasks. Imported and
+
+13
+00:00:51,066 --> 00:00:55,087
+inferred evidence remain distinguishable, and inferred links retain their uncertainty.
+
+14
+00:00:55,087 --> 00:00:59,912
+The before-and-after reports show why this matters. The first snapshot fails cancellation
+
+15
+00:00:59,912 --> 00:01:04,738
+checks for queued and claimed work. The corrected snapshot passes those checks.
+
+16
+00:01:04,738 --> 00:01:09,161
+Source references let you inspect the stored evidence behind each claim.
+
+17
+00:01:09,161 --> 00:01:13,986
+The Transfer view shows a later subscription-cancellation task retrieving relevant experience and
+
+18
+00:01:13,986 --> 00:01:18,811
+attaching its own checks. This is a historical retrieval, not proof that
+
+19
+00:01:18,811 --> 00:01:23,234
+the advice caused the result. New tasks still need independent validation.
+
+20
+00:01:23,234 --> 00:01:28,059
+Relate runs in single-file mode. The repository includes memory dot R L
+
+21
+00:01:28,059 --> 00:01:32,884
+plus journals and redacted source evidence. Our verification command reopens a copy
+
+22
+00:01:32,884 --> 00:01:37,710
+in two separate processes and checks the live graph API. TraceMind makes
+
+23
+00:01:37,710 --> 00:01:39,720
+memory persistent, inspectable, and traceable.

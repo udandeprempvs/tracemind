@@ -1,0 +1,37 @@
+# Controlled subscription comparison
+
+From `/Users/premudande/work/relate/experiential-memory-mcp`, use Node 22.22.0, npm 10.9.4 and signed-in Codex CLI 0.148.0. Install with `npm ci`, then `npm run build`. This evaluation launcher uses macOS `/usr/bin/sandbox-exec`; other platforms need an equivalent independently verified isolation policy before running comparisons. It does not change global Codex configuration.
+
+Prepare a unique pair:
+
+```sh
+npm run evaluation -- prepare my-pair
+node dist/src/orchestration/evaluation.js run var/evaluations/my-pair/setup.json no-memory
+node dist/src/orchestration/evaluation.js run var/evaluations/my-pair/setup.json with-memory
+node dist/src/orchestration/evaluation-metrics.js var/evaluations/my-pair/setup.json
+```
+
+Run each condition once, in the recorded order. Existing evidence and workspaces are refused. A launch failure remains an attempt; prepare a new unique pair after repairing setup, and include every prior attempt in the report. The launcher needs normal signed-in CLI/network access and permission to apply its OS sandbox. Do not run it inside another OS sandbox: macOS refuses nested sandbox initialization. Inside the explicit outer profile, the CLI uses `--sandbox danger-full-access` to avoid nesting; the outer profile restricts reads of lessons, plans, other task workspaces, source/reference code, and writes under this project outside the selected task and memory audit copy. It also blocks dashboard ports 4310 and 4317. The profile and denied-read/allowed-read probe are retained per condition. Historical `~/.codex` content is also denied except the installed standalone executable. Both conditions run `--ephemeral --ignore-user-config --ignore-rules` with a fresh per-child CLI state directory under `/private/tmp`, initially containing only a mode-0600 authentication copy; no history, memory, rules or model transcripts are copied. The private directory is removed after the CLI exits and never enters evidence. The original shell environment and user CLI configuration remain unchanged. Explicit probes deny reads of the original sessions directory and state/thread-history databases. This route follows the documented [authentication cache/CODEX_HOME mechanism](https://learn.chatgpt.com/docs/auth#credential-storage). Generic directory metadata remains accessible for CLI startup. Instructions additionally restrict agents to their workspace and intended MCP calls. This is a local demonstration isolation policy, not a general hostile-agent containment guarantee; other loopback ports and unrelated filesystem locations are outside this profile.
+
+Preparation reconstructs the accepted Part 7 **pre-transfer** state from the first three immutable ingestion batches and first six operation records, copying only evidence named by those batches. It does not copy later subscription evidence or the completed answer. The reconstructed 72-node/91-edge/six-operation graph retains the accepted candidate/validated order history. A reprojected native database can have a different row iteration order and raw snapshot hash than the historical database. `reconstruction-check.json` explicitly records this difference; selected journal/operation/evidence byte hashes and repeated replay establish the reconstructed state. Do not claim raw-hash equality. The entire closed reconstructed store is hashed before either coding run. The memory condition receives its own copy; audit writes go only there. Neither condition opens the frozen source as a writer.
+
+Both exports come from `transfer-start-v2` and receive the same deterministic initial commit, source bytes, seeded database, cached dependency install, prompt, model (`gpt-5.6-luna`, accepted by the tested CLI account), medium reasoning effort and 900-second wall-clock ceiling. The time ceiling is the budget; no separate token cap is claimed. No inherited transcript is supplied, and original CLI history is OS-inaccessible. With memory, the sole task difference instructs actual retrieval and explanation before edits and configures the intended MCP server. Its compatibility repository is the accepted order-only corrected workspace; the initial task revision is fetched there for conservative byte comparison. No answer changes are copied. No-memory has no MCP configuration and cannot read the stored graph or project reports.
+
+After each completed coding run, independently record the final source revision including all nonignored source/docs/config changes, require clean Git status, then validate **inside that condition's task workspace**, without modifying its implementation:
+
+```sh
+git add .
+git -c user.name="TraceMind local" -c user.email=local@example.invalid commit -m "Evaluation implementation"
+npm test
+npm run validate -- domain
+```
+
+Alternatively run `node dist/src/orchestration/evaluation-validate.js var/evaluations/my-pair/setup.json <condition>` from the memory repository; it records all nonignored changes, checks clean status and saves outer outputs/report. Preserve stdout/stderr and copy the emitted immutable runner report to that condition's output `validation.json`. Obtain a new `fork_turns: "none"` condition-specific tester with only the isolated task requirements, that workspace/revision, and a unique report destination. Use the same testing instruction for both conditions. Do not give either tester this document, the implementation plans, lessons, historical reports or reference answer. Testers may derive extra checks and return defects; any implementation repair and substantive human correction must be recorded in `interventions.json`, followed by a newly spawned tester. An evaluation auditor with full plan access runs separately after both conditions finish.
+
+`evaluation:metrics` creates a new immutable timestamped result, including CLI exit/elapsed time, usage, tool records, validation reports, interventions, frozen-store integrity and every `part8-*` attempt directory. Human corrections are substantive changes supplied by an operator to guide or repair the solution. Initial common task requirements, environment repairs before coding and mechanical commits/outer validation are recorded separately. Do not count self-corrections as human corrections. A missing interventions file is `unknown`, never zero.
+
+Tool calls count completed command execution, MCP, file-change and web-search items, once per emitted item. A file-change item may contain several files. Provider-reported tokens retain input, cached-input and output fields; do not derive hidden usage. CLI elapsed includes intended retrieval/explanation, but excludes preparation, outer validation and independent testing. Ingestion, analysis and retrieval overhead are reported separately; unavailable per-tool timing/token attribution is `unknown`. Inspect **all shell commands** as well as file-change entries before claiming retrieval preceded any edit. MCP configuration alone is insufficient evidence.
+
+One completed pair is a demonstration. It cannot establish consistent improvement or separate the effect of advice from graph provenance. Five independent pairs and a same-advice text baseline are follow-up research, not claimed here. External-payment concurrency remains untested by the synthetic payment stub.
+
+For setup, explicit log selection/identity mapping, five actual tool payloads, live/replay labeling, dashboard startup and recovery, follow [the final runbook](runbook.md).

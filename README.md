@@ -1,0 +1,69 @@
+# TraceMind
+
+Evidence-backed memory for coding agents: connect past failures, corrections and validation to the next task.
+
+## Use case
+
+Coding agents can repeat mistakes when the next session loses the evidence behind a previous fix. TraceMind stores explicit session imports, findings, corrections, validation reports and reusable lessons in a graph. A later task retrieves applicable validated experience and can trace it back to its sources.
+
+The included synthetic commerce example concerns lifecycle changes and asynchronous workers: cancelling a record must also prevent queued or claimed jobs from creating unwanted side effects. The graph connects sessions to tasks/actions, findings to their supporting evidence, lessons to their corrections and checks, and later tasks to retrieved lessons.
+
+## How it uses Relate
+
+- **Mode: single file.** The native Relate graph is `demo/store/memory.rl`, inside a directory containing its durable journal, redacted evidence and operation history.
+- **Why this mode:** judges can inspect a real graph file, run locally without a database server, and reopen the same graph after restarting. Runtime uses an isolated copy to preserve the bundled evidence.
+- **What the graph models:** Session, Task, Action, Artifact, Context, Finding, Outcome, Validation and Learning nodes, with directed relationships including `HAS_TASK`, `HAS_ACTION`, `DERIVED_FROM`, `RESOLVES`, `VALIDATED_BY` and `RETRIEVED`. Inferred relationships retain their provenance and uncertainty.
+
+This is an executable integration with `@relate/relate`: `IngestionService` opens `Database.open(.../memory.rl)`, projects the durable journal using graph queries, checkpoints the database and serves real graph reads. The demo contains **121 nodes and 123 relationships**, a lesson with two versions, supporting validation and a later retrieval. See [store provenance](demo/README.md).
+
+## Setup and run
+
+Prerequisites: Git, **Node.js 22.22.0** and npm (tested with 10.9.4). Install the pinned Node version with your usual Node version manager; `.nvmrc` is included. Internet access is needed for dependency installation. The judge demo runs locally without API keys, a Codex login, Neo4j, or another repository.
+
+```sh
+git clone https://github.com/udandeprempvs/tracemind.git
+cd tracemind
+npm ci
+npm run dashboard:demo
+```
+
+Open [the dashboard](http://127.0.0.1:4310). You should see **121 stored nodes / 123 directed edges**. Choose **Learning** to inspect the validated lesson, click **Expand neighbors** to follow its graph, and open a **Source** reference to read stored evidence. Choose **Transfer** to inspect historical retrieval and attached checks. Stop with Ctrl-C; running the same command again reopens the persistent working copy.
+
+To verify the submission automatically:
+
+```sh
+npm run verify:submission
+npm run test:submission
+```
+
+The first command opens a temporary copy with native Relate in two separate processes, verifies persistence, graph/source reads and HTTP delivery, and checks that the bundled store stays unchanged. The second runs the dashboard integration tests, including project isolation and read-only HTTP behavior. Both build the service and dashboard first. These judge checks work with this repository alone.
+
+If port 4310 is busy, choose another port: `TRACEMIND_HTTP_PORT=4311 npm run dashboard:demo` (POSIX shells). Only one process may own a store at a time.
+
+## Where the data lives
+
+| Path | Purpose |
+| --- | --- |
+| `demo/store/memory.rl` | Included persistent native Relate graph |
+| `demo/store/journal/` | Durable imported events |
+| `demo/store/operations/` | Learning versions and retrieval audit |
+| `demo/store/evidence/` | Redacted source material, accessible without original source files |
+| `var/hackathon-demo/` | Ignored working copy created on first demo startup and reused on restart |
+
+The original paths visible inside historical records are provenance, not setup requirements. The judge demo neither opens those paths nor re-runs their original validation commands.
+
+## Working code and advanced use
+
+- [Relate integration](src/ingestion/service.ts), [portable demo setup](src/dashboard/demo.ts), [dashboard API](src/dashboard/http.ts), [submission verifier](src/dashboard/verify-submission.ts).
+- MCP tools: `ingest_session`, `analyze_session`, `record_learning`, `get_relevant_experience`, `explain_learning`.
+- [Import your own session](docs/session-ingestion.md), [analysis and learning](docs/analysis-learning.md), [retrieval](docs/retrieval-transfer.md), [dashboard API/configuration](docs/dashboard.md).
+
+Live analysis requires your own provider credentials and configured project roots; copy `.env.example` to an ignored `.env` and follow those guides. The full development suite (`npm test`) includes historical commerce/rehearsal tests that need the separate original workspace and Git snapshot tags. Use the two judge commands above for this standalone submission. Historical operator/evaluation guides describe that larger workspace and are not needed to view the included graph.
+
+## Demo and submission
+
+[Watch the 1:40 demo video](demo/tracemind-demo.mp4) · [Captions](demo/tracemind-demo.srt)
+
+[Devpost-ready description and checklist](docs/hackathon-submission.md) · [video storyboard and narration](docs/demo-video.md).
+
+The dashboard reads persisted historical evidence through a running Relate service. The source session in this fixture is an echo probe; commerce reports and revision comparisons are separately linked evidence. The transfer view records retrieval and attached checks; it does not establish that advice caused the result. A validated source lesson does not certify a new task or external payment concurrency.

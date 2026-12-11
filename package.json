@@ -1,0 +1,46 @@
+{
+  "name": "experiential-memory-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "probe:storage": "npm run build && node dist/src/compatibility/storage-probe.js",
+    "probe:mcp": "npm run build && node dist/src/compatibility/mcp-probe.js",
+    "probe:provider": "npm run build && node --env-file-if-exists=../.env --env-file-if-exists=.env dist/src/compatibility/provider-probe.js",
+    "probe:log": "npm run build && node --env-file-if-exists=.env dist/src/compatibility/log-probe.js",
+    "probe:codex": "npm run build && node dist/src/compatibility/codex-probe.js",
+    "prepare:commerce": "npm run build && node dist/src/orchestration/prepare-commerce.js",
+    "start": "node dist/src/server.js",
+    "ingest": "npm run build && node dist/src/ingestion/cli.js",
+    "build:dashboard": "tsc -p dashboard/tsconfig.json && vite build --config dashboard/vite.config.ts",
+    "dashboard": "npm run build && npm run build:dashboard && node dist/src/dashboard/main.js",
+    "dashboard:demo": "npm run dashboard -- --demo",
+    "dev:dashboard": "vite --config dashboard/vite.config.ts",
+    "rehearsal": "npm run build && node dist/src/orchestration/rehearsal.js",
+    "rehearsal:codex": "npm run build && node dist/src/orchestration/rehearsal-codex.js",
+    "evaluation": "npm run build && node dist/src/orchestration/evaluation.js",
+    "evaluation:metrics": "npm run build && node dist/src/orchestration/evaluation-metrics.js",
+    "verify:submission": "npm run build && npm run build:dashboard && node dist/src/dashboard/verify-submission.js",
+    "test:submission": "npm run build && npm run build:dashboard && node --test dist/tests/dashboard.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@relate/relate": "1.5.0",
+    "js-tiktoken": "1.0.21",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  }
+}

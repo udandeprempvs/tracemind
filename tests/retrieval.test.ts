@@ -1,0 +1,31 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync,mkdtempSync,writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join,resolve } from 'node:path';
+import { execFileSync,spawnSync } from 'node:child_process';
+import { getEncoding } from 'js-tiktoken';
+const revision='9777b15828fb67ce1ef82a04cd7ca0f2c35cecba',learning_id='79ee1091e3b2bd74db7e71078846966876d22f107960f0427e664e0cf6bac6e4';
+test('retrieval compatibility, isolation, budget, durable audit, log attachment and historical explanation',()=>{
+ const root=mkdtempSync(join(tmpdir(),'retrieve-')),repository=join(root,'repo');
+ execFileSync('git',['clone','--quiet','--no-hardlinks',resolve('../commerce-demo'),repository]);execFileSync('git',['checkout','--quiet',revision],{cwd:repository});
+ const path=join(root,'store');cpSync(resolve('../implementation-plan/evidence/part-04/independent-03/live-store'),path,{recursive:true});
+ const config={store:path,projects:{'commerce-demo':{repository,allowed_roots:[root]},other:{repository,allowed_roots:[root]}}};
+ const run=(method:string,input:any)=>{const p=spawnSync(process.execPath,[resolve('dist/tests/retrieval-worker.js'),JSON.stringify({config,method,input})],{encoding:'utf8'});assert.equal(p.status,0,p.stderr+p.stdout);return JSON.parse(p.stdout);};
+ const input={project_id:'commerce-demo',task:'Implement immediate subscription cancellation',repository_revision:revision,context_hints:['Lifecycle state changes with dependent asynchronous jobs'],request_id:'relevant'};
+ const result=run('retrieve',input);assert.equal(result.lessons.length,1);assert.equal(result.lessons[0].learning_id,learning_id);assert(result.lessons[0].unresolved_assumptions.length);assert(getEncoding('cl100k_base').encode(JSON.stringify(result),[],[]).length<=1200);
+ assert.deepEqual(run('retrieve',input),result); // separate-process persisted operation
+ assert.equal(run('retrieve',{...input,project_id:'other',request_id:'other'}).lessons.length,0);
+ assert.equal(run('retrieve',{...input,task:'Change page color',context_hints:[],request_id:'color'}).lessons.length,0);
+ assert.equal(run('retrieve',{...input,repository_revision:'a'.repeat(40),request_id:'unknown'}).lessons.length,0);
+ const small=run('retrieve',{...input,token_budget:256,request_id:'small'});assert.equal(small.lessons.length,0);assert(getEncoding('cl100k_base').encode(JSON.stringify(small),[],[]).length<=256);
+ for(const [i,hint] of ['A renewal worker processes queued jobs','Subscription renewal worker has payment and notification dependencies','Immediate cancellation must suppress queued and claimed renewal jobs'].entries())assert.equal(run('retrieve',{...input,context_hints:[hint],request_id:'ordinary-'+i}).lessons.length,1);
+ for(const [i,task] of ['Change cancellation button color','Update the text on the subscription cancellation button','Document the existing subscription cancellation endpoint in README','Rename the cancellation modal component','Change the cancellation confirmation dialog colors','Set the cancel button background','Retitle the cancellation modal','Adjust the cancellation modal layout','Improve the subscription cancellation screen accessibility','Make the cancellation dialog responsive','Write a guide explaining subscription cancellation','Add cancellation README examples','Implement cancellation screen labels for persisted state','Update cancellation button text to explain how to persist state'].entries())assert.equal(run('retrieve',{...input,task,context_hints:['A renewal worker processes queued jobs'],request_id:'nonbehavior-'+i}).lessons.length,0);
+ assert.equal(run('retrieve',{...input,task:'Set the cancel button background',context_hints:[],request_id:'background-alone'}).lessons.length,0);
+ assert.equal(run('retrieve',{...input,task:'Update cancellation button color and persist the effective cancellation timestamp',context_hints:['A renewal worker processes queued jobs'],request_id:'mixed-behavior'}).lessons.length,0);
+ const current=run('explain',{learning_id});assert(current.graph.nodes.some((n:any)=>n.type==='Outcome'));assert(current.graph.edges.some((e:any)=>e.relationship==='DERIVED_FROM'));
+ const explanation=run('explain',{learning_id,version:1});assert.equal(explanation.selected_version,1);assert.equal(explanation.current_status,'validated');assert.equal(explanation.selected.data.status,'candidate');assert.equal(explanation.history.length,2);assert(explanation.graph.nodes.length<=24);assert(explanation.graph.edges.length<=40);
+ const attached=run('ingest',{project_id:'commerce-demo',repository,session_id:result.session_id,request_id:'attach-real-identity',session_log:{format:'codex-cli',content:'{"type":"thread.started","thread_id":"test-attachment"}\n{"type":"turn.completed","usage":{"input_tokens":1}}'}});assert.equal(attached.session_id,result.session_id);
+ writeFileSync(join(repository,'README.md'),'documentation update');assert.equal(run('retrieve',{...input,request_id:'docs'}).lessons.length,1);
+ writeFileSync(join(repository,'src/jobs/renewal.ts'),'changed executable source');assert.equal(run('retrieve',{...input,request_id:'changed'}).lessons.length,0);
+});

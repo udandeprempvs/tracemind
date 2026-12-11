@@ -1,0 +1,13 @@
+TraceMind gives coding agents evidence-backed memory. Instead of losing the reason behind a fix between sessions, we connect the original finding, correction, validation, and later retrieval in a persistent Relate graph.
+
+Judges can clone the public repository, install dependencies, and run the dashboard demo. There are no API keys or separate database servers to configure. The included graph contains one hundred and twenty-one nodes and one hundred and twenty-three directed relationships.
+
+Here is the actual running dashboard. The Learning view shows a validated lesson about asynchronous dependencies and side-effect ordering. The correction adds a lifecycle guard before a background worker sends its notification.
+
+Expand neighbors to follow the stored relationships. A lesson is derived from a finding, linked to validation, and retrieved by later tasks. Imported and inferred evidence remain distinguishable, and inferred links retain their uncertainty.
+
+The before-and-after reports show why this matters. The first snapshot fails cancellation checks for queued and claimed work. The corrected snapshot passes those checks. Source references let you inspect the stored evidence behind each claim.
+
+The Transfer view shows a later subscription-cancellation task retrieving relevant experience and attaching its own checks. This is a historical retrieval, not proof that the advice caused the result. New tasks still need independent validation.
+
+Relate runs in single-file mode. The repository includes memory dot R L plus journals and redacted source evidence. Our verification command reopens a copy in two separate processes and checks the live graph API. TraceMind makes memory persistent, inspectable, and traceable.

@@ -1,0 +1,1 @@
+{"schema_version":1,"event_id":"task-1","project_id":"commerce-demo","session_id":"example-session","event_type":"task","occurred_at":null,"received_at":"2026-12-07T00:00:00Z","source_ref":"supplied:prompt","record_origin":"imported","correlation_ids":[],"payload":{"data":{"objective":"Inspect the synthetic commerce workflow","authorization":"[REDACTED]"},"links":[]}}

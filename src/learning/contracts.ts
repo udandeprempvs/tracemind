@@ -1,0 +1,11 @@
+import { z } from 'zod';
+import { idSchema } from '../ingestion/contracts.js';
+const text=z.string().min(1).max(1500);
+const texts=z.array(text).max(12);
+export const analyzeInput=z.object({session_id:idSchema,focus:text.optional(),supporting_evidence:z.array(z.string().min(1).max(200)).max(16).default([]),request_id:idSchema}).strict();
+export const findingSchema=z.object({claim:text,kind:z.enum(['observed_fact','supported_explanation','hypothesis']),source_ids:z.array(idSchema).min(1).max(12),uncertainty:z.number().min(0).max(1),alternatives:texts,missing_evidence:texts,proposed_correction:text,recommended_validation:texts,candidate_lesson:text}).strict();
+export const analysisSchema=z.object({findings:z.array(findingSchema).max(4),missing_evidence:texts}).strict();
+export const recordInput=z.object({finding_id:idSchema,lesson:text,recommended_actions:texts.min(1),applicability:texts.min(1),scope:text,limitations:texts.min(1),correction_evidence:z.object({before_revision:idSchema,after_revision:idSchema,action_id:idSchema}).strict().optional(),validation_evidence:z.array(z.string().min(1).max(200)).max(16).default([]),learning_id:idSchema.optional(),transition:z.enum(['evaluate','reject','stale','supersede']).default('evaluate'),supersedes:idSchema.optional(),request_id:idSchema}).strict();
+export const learningStatus=z.enum(['candidate','under_validation','validated','rejected','stale','superseded']);
+export const recordResult=z.object({learning_id:idSchema,version:z.number().int().positive(),status:learningStatus,reason:text,limitations:texts,missing_evidence:texts,version_id:idSchema,advice_eligible:z.boolean()}).strict();
+export const analysisResult=z.object({session_id:idSchema,finding_ids:z.array(idSchema),findings:z.array(findingSchema.extend({id:idSchema,evidence_refs:z.array(z.string())})),missing_evidence:texts,checks:z.array(z.string()),bounded:z.object({nodes:z.number(),truncated:z.boolean(),input_bytes:z.number()}).strict()}).strict();
