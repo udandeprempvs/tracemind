@@ -62,7 +62,7 @@ Live analysis requires your own provider credentials and configured project root
 
 ## Demo and submission
 
-[Watch the 1:40 demo video](demo/tracemind-demo.mp4) · [Captions](demo/tracemind-demo.srt)
+[Watch the 1:40 demo video](https://youtu.be/LCf851tG1MY) · [Download MP4](demo/tracemind-demo.mp4) · [Captions](demo/tracemind-demo.srt)
 
 [Devpost-ready description and checklist](docs/hackathon-submission.md) · [video storyboard and narration](docs/demo-video.md).
 

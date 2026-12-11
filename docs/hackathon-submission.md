@@ -36,7 +36,7 @@ TypeScript, Relate, Model Context Protocol, React, Vite, Node.js.
 
 ## Links
 - Public repository: https://github.com/udandeprempvs/tracemind
-- Demo video: `demo/tracemind-demo.mp4` in the repository; upload the same file to a video host if Devpost requires a hosted video URL.
+- Demo video: https://youtu.be/LCf851tG1MY (local copy: `demo/tracemind-demo.mp4`).
 
 ## Submission checklist
 - [x] Project description, use case and relationships documented.
@@ -46,7 +46,7 @@ TypeScript, Relate, Model Context Protocol, React, Vite, Node.js.
 - [x] Public repository uploaded and verified.
 - [x] Required GitHub topic `relate` verified; recommended `relate-neo4j-hackathon` verified.
 - [x] Finished 1:40 narrated video reviewed.
-- [ ] Hosted video URL added to Devpost if required.
+- [x] Hosted video URL added to Devpost; project story, technologies and repository link saved.
 - [ ] Project submitted on the specific hackathon's Devpost page.
 
 This file is submission copy and a preparation checklist; it is not a claim that a Devpost entry has been submitted.

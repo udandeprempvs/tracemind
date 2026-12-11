@@ -16,6 +16,6 @@ This narrated 1080p presentation uses screenshots captured from the actual runni
 
 ## Devpost video hosting
 
-Devpost asks for an embeddable video URL. Upload `demo/tracemind-demo.mp4` to your preferred supported video host and paste its URL into the Video demo link field. A GitHub MP4 download is also supplied in the README, but may not be accepted as a Devpost video embed.
+The video is hosted at [YouTube](https://youtu.be/LCf851tG1MY) and its URL is saved in the Devpost Video demo link field. The original MP4, narration transcript and captions remain included in this repository.
 
 The video describes the included historical fixture accurately: the source session is an echo probe; commerce validation and revision evidence were linked separately. It does not claim a new live agent run or measured improvement caused by retrieval.
