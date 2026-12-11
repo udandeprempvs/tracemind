@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test": "npm run test:submission",
     "probe:storage": "npm run build && node dist/src/compatibility/storage-probe.js",
     "probe:mcp": "npm run build && node dist/src/compatibility/mcp-probe.js",
     "probe:provider": "npm run build && node --env-file-if-exists=../.env --env-file-if-exists=.env dist/src/compatibility/provider-probe.js",
@@ -26,7 +26,8 @@
     "evaluation": "npm run build && node dist/src/orchestration/evaluation.js",
     "evaluation:metrics": "npm run build && node dist/src/orchestration/evaluation-metrics.js",
     "verify:submission": "npm run build && npm run build:dashboard && node dist/src/dashboard/verify-submission.js",
-    "test:submission": "npm run build && npm run build:dashboard && node --test dist/tests/dashboard.test.js"
+    "test:submission": "npm run build && npm run build:dashboard && node --test dist/tests/dashboard.test.js",
+    "test:workspace": "npm run build && node --test dist/tests/*.test.js"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

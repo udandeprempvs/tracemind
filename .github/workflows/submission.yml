@@ -11,4 +11,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify:submission
-      - run: npm run test:submission
+      - run: npm test

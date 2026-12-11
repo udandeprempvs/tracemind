@@ -43,9 +43,9 @@ TypeScript, Relate, Model Context Protocol, React, Vite, Node.js.
 - [x] Standalone setup/run instructions in README.
 - [x] Persistent native Relate file and evidence bundled.
 - [x] Running Relate graph and restart/HTTP checks implemented.
-- [ ] Final public repository upload verified.
-- [ ] Required GitHub topic `relate` verified; recommended `relate-neo4j-hackathon` verified.
-- [ ] Finished 1–2 minute video reviewed.
+- [x] Public repository uploaded and verified.
+- [x] Required GitHub topic `relate` verified; recommended `relate-neo4j-hackathon` verified.
+- [x] Finished 1:40 narrated video reviewed.
 - [ ] Hosted video URL added to Devpost if required.
 - [ ] Project submitted on the specific hackathon's Devpost page.
 

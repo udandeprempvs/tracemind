@@ -10,7 +10,7 @@ import { dashboardServer } from '../src/dashboard/http.js';
 
 test('dashboard reads actual accepted evidence without journal/audit mutations; bounds graph and scopes references',async()=>{
  const root=resolve('demo/store'),store=join(mkdtempSync(join(tmpdir(),'tracemind-dashboard-')),'store');cpSync(root,store,{recursive:true});
- const config={store,projects:{'commerce-demo':{repository:resolve('../commerce-demo'),allowed_roots:[]},empty:{repository:resolve('../commerce-demo'),allowed_roots:[]}}};
+ const config={store,projects:{'commerce-demo':{repository:resolve('.'),allowed_roots:[]},empty:{repository:resolve('.'),allowed_roots:[]}}};
  const ingestion=new IngestionService(config),service=new DashboardService(ingestion,config),before=JSON.stringify(ingestion.snapshot()),ops=ingestion.operations().length;
  const overview=service.overview('commerce-demo');assert.equal(overview.counts.nodes,121);assert.equal(overview.counts.edges,123);assert.equal(overview.learnings.length,1);
  const learning=service.learning('commerce-demo',overview.learnings[0]!.data.learning_id);assert.equal(learning.selected.data.status,'validated');assert.equal(learning.history.length,2);assert.equal(learning.reports.length,2);assert.ok(learning.correction);

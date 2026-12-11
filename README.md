@@ -33,7 +33,7 @@ To verify the submission automatically:
 
 ```sh
 npm run verify:submission
-npm run test:submission
+npm test
 ```
 
 The first command opens a temporary copy with native Relate in two separate processes, verifies persistence, graph/source reads and HTTP delivery, and checks that the bundled store stays unchanged. The second runs the dashboard integration tests, including project isolation and read-only HTTP behavior. Both build the service and dashboard first. These judge checks work with this repository alone.
@@ -58,7 +58,7 @@ The original paths visible inside historical records are provenance, not setup r
 - MCP tools: `ingest_session`, `analyze_session`, `record_learning`, `get_relevant_experience`, `explain_learning`.
 - [Import your own session](docs/session-ingestion.md), [analysis and learning](docs/analysis-learning.md), [retrieval](docs/retrieval-transfer.md), [dashboard API/configuration](docs/dashboard.md).
 
-Live analysis requires your own provider credentials and configured project roots; copy `.env.example` to an ignored `.env` and follow those guides. The full development suite (`npm test`) includes historical commerce/rehearsal tests that need the separate original workspace and Git snapshot tags. Use the two judge commands above for this standalone submission. Historical operator/evaluation guides describe that larger workspace and are not needed to view the included graph.
+Live analysis requires your own provider credentials and configured project roots; copy `.env.example` to an ignored `.env` and follow those guides. The original full-workspace suite (`npm run test:workspace`) includes historical commerce/rehearsal tests that need the separate original workspace and Git snapshot tags. Use the two judge commands above for this standalone submission. Historical operator/evaluation guides describe that larger workspace and are not needed to view the included graph.
 
 ## Demo and submission
 
