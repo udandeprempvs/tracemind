@@ -1,0 +1,127 @@
+1
+00:00:00,223 --> 00:00:04,244
+Here is a real past Codex coding session. The task is
+
+2
+00:00:04,244 --> 00:00:08,264
+immediate order cancellation. TraceMind shows the exact request and the agent's
+
+3
+00:00:08,264 --> 00:00:11,920
+actual response, so the story starts with what really happened.
+
+4
+00:00:12,723 --> 00:00:16,811
+The important gap is in the starting delivery worker. It sends
+
+5
+00:00:16,811 --> 00:00:20,898
+a notification without checking the order's current state. Updating the order
+
+6
+00:00:20,898 --> 00:00:24,986
+alone would leave queued and already-claimed jobs able to send unwanted
+
+7
+00:00:24,986 --> 00:00:25,357
+notifications.
+
+8
+00:00:26,161 --> 00:00:30,276
+Codex fixes that boundary by checking cancellation when the worker executes.
+
+9
+00:00:30,276 --> 00:00:34,390
+The recorded diff shows the actual change. A separate runner verifies
+
+10
+00:00:34,390 --> 00:00:37,009
+the completed order implementation: nine checks pass.
+
+11
+00:00:37,812 --> 00:00:42,358
+The experience becomes a versioned lesson: re-check lifecycle state before asynchronous
+
+12
+00:00:42,358 --> 00:00:46,904
+side effects. The graph keeps the finding, correction, validation, and applicability
+
+13
+00:00:46,904 --> 00:00:51,450
+connected. Seeded regression reports separately reproduce the missed check and validate
+
+14
+00:00:51,450 --> 00:00:52,277
+the lesson.
+
+15
+00:00:53,080 --> 00:00:56,409
+Now a fresh subscription-cancellation session starts. It retrieves that same validated
+
+16
+00:00:56,409 --> 00:00:59,737
+lesson at log line eleven, explains it at thirteen, and makes
+
+17
+00:00:59,737 --> 00:01:03,065
+its first code edit at fifteen. You can inspect the evidence
+
+18
+00:01:03,065 --> 00:01:03,973
+behind each step.
+
+19
+00:01:04,777 --> 00:01:08,853
+The new implementation adds the corresponding renewal guard. Ten runner checks
+
+20
+00:01:08,853 --> 00:01:12,929
+pass, including queued and claimed renewals. The demo preserves the agent's
+
+21
+00:01:12,929 --> 00:01:15,893
+own test limitations alongside the separate passing report.
+
+22
+00:01:16,696 --> 00:01:20,685
+This is the graph behind the story: one hundred twelve nodes
+
+23
+00:01:20,685 --> 00:01:24,672
+and one hundred thirty-six relationships in a persistent Relate database. Expand
+
+24
+00:01:24,672 --> 00:01:28,661
+the viewer, drag and pin nodes, zoom, and follow their connections.
+
+25
+00:01:29,464 --> 00:01:33,089
+Hover to see full properties. Select a node or relationship for
+
+26
+00:01:33,089 --> 00:01:36,715
+a lasting inspector. Search, filter, expand neighbors, and highlight paths. The
+
+27
+00:01:36,715 --> 00:01:40,340
+graph lets you trace advice back to the evidence that supports
+
+28
+00:01:40,340 --> 00:01:40,670
+it.
+
+29
+00:01:41,473 --> 00:01:45,512
+The benefit is continuity. Carry a concrete engineering check into the
+
+30
+00:01:45,512 --> 00:01:49,552
+next task, with its sources and scope intact. These archived sessions
+
+31
+00:01:49,551 --> 00:01:53,590
+demonstrate retrieval, without claiming that memory caused a measured improvement. You
+
+32
+00:01:53,590 --> 00:01:56,161
+can judge the advice from its evidence.

@@ -52,6 +52,33 @@ export class DashboardService {
         checks:nodes.filter(n=>n.type==='Validation'&&n.session_id===task.session_id),advice_followed:task.data.advice_followed??'unknown'};
     }).sort((a,b)=>b.checks.length-a.checks.length);
   }
+  projectGraph(project:string) {
+    const {nodes,edges}=this.graph(project);
+    return {nodes:nodes.map(n=>({...n,display_summary:this.summary(n)})),edges,truncated:false};
+  }
+  story(project:string) {
+    const overview=this.overview(project);
+    const isCoding=(session:ReturnType<DashboardService['session']>)=>session.tasks.length>0&&session.timeline.some(n=>n.type==='ToolCall'&&n.data.type==='file_change'&&n.data.phase==='item.completed'&&n.data.status==='completed');
+    for(const transfer of overview.transfers)for(const lesson of transfer.audit.lessons??[]) {
+      const learning=this.learning(project,lesson.learning_id,lesson.version);
+      if(!transfer.retrieved_edges.some(e=>e.to===learning.selected.id)||!transfer.task.session_id||!learning.selected.data.session_id)continue;
+      const original=this.session(project,learning.selected.data.session_id),next=this.session(project,transfer.task.session_id);
+      // Never substitute a probe or task-only retrieval for an actual coding run.
+      if(!isCoding(original)||!isCoding(next))continue;
+      const calls=next.timeline.filter(n=>n.type==='ToolCall');
+      const retrieval=calls.find(n=>n.data.phase==='item.completed'&&n.data.status==='completed'&&n.data.tool==='get_relevant_experience'&&n.data.result?.structured_content?.result?.retrieval_id===transfer.audit.retrieval_id);
+      const explanation=calls.find(n=>n.data.phase==='item.completed'&&n.data.status==='completed'&&n.data.tool==='explain_learning'&&n.data.arguments?.learning_id===lesson.learning_id);
+      const firstEdit=calls.find(n=>n.data.type==='file_change');
+      const line=(n:Node|undefined)=>n?Number(/#L(\d+)$/.exec(n.source_refs[0]??'')?.[1]??0):0;
+      if(!retrieval||!explanation||!firstEdit||!line(retrieval)||!line(explanation)||line(retrieval)>=line(firstEdit)||line(explanation)>=line(firstEdit))continue;
+      const inspection=original.timeline.find(n=>n.type==='ToolCall'&&n.data.phase==='item.completed'&&n.data.type==='command_execution'&&n.data.aggregated_output?.includes('export function deliver(job: Job, _orders: Orders'));
+      const change=original.timeline.find(n=>n.type==='ToolCall'&&n.data.phase==='item.completed'&&n.data.aggregated_output?.includes('diff --git a/src/jobs/delivery.ts'));
+      const reportIds=new Set(learning.reports.map(n=>n.id));
+      const codingReports=original.outcomes.filter(n=>n.type==='Validation'&&!reportIds.has(n.id));
+      return {available:true as const,learning,original,transfer,next,codingReports,trace:{inspection:inspection??null,change:change??null,retrieval,explanation,firstEdit,retrieval_line:line(retrieval),explanation_line:line(explanation),first_edit_line:line(firstEdit)}};
+    }
+    return {available:false as const,reason:'No complete coding story is stored: both sessions need a recorded task, completed code edits, and a matching lesson retrieved and explained before the next edit.'};
+  }
   node(project:string,id:string) {
     const node=this.graph(project).nodes.find(n=>n.id===id);if(!node)throw new IngestError('MISSING_RESOURCE','Node not found in project');return node;
   }
@@ -67,7 +94,7 @@ export class DashboardService {
         edges.push(e);if(!chosen.has(other)){chosen.add(other);next.push(other);}
       }frontier=next;
     }
-    return {nodes:g.nodes.filter(n=>chosen.has(n.id)).map(n=>({...n,data:{summary:this.summary(n)}})),edges,truncated,depth};
+    return {nodes:g.nodes.filter(n=>chosen.has(n.id)).map(n=>({...n,display_summary:this.summary(n)})),edges,truncated,depth};
   }
   private summary(n:Node) {return String(n.data.lesson??n.data.claim??n.data.task??n.data.resource??n.data.report_id??n.data.kind??n.type).slice(0,220);}
   evidence(project:string,ref:string,start=1) {

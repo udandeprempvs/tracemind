@@ -26,7 +26,7 @@
     "evaluation": "npm run build && node dist/src/orchestration/evaluation.js",
     "evaluation:metrics": "npm run build && node dist/src/orchestration/evaluation-metrics.js",
     "verify:submission": "npm run build && npm run build:dashboard && node dist/src/dashboard/verify-submission.js",
-    "test:submission": "npm run build && npm run build:dashboard && node --test dist/tests/dashboard.test.js",
+    "test:submission": "npm run build && npm run build:dashboard && node --test dist/tests/dashboard.test.js dist/tests/graph-viewer.test.js",
     "test:workspace": "npm run build && node --test dist/tests/*.test.js"
   },
   "devDependencies": {

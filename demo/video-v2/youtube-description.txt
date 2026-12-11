@@ -1,0 +1,29 @@
+TraceMind carries engineering lessons into the next coding session, with graph evidence you can inspect.
+
+This updated walkthrough follows real archived Codex order- and subscription-cancellation sessions: task and output → missing worker check → actual fix → validated learning → retrieval before editing → new implementation and checks.
+
+Explore 112 nodes and 136 relationships in a persistent Relate graph. The new explorer includes node dragging/pinning, pan/zoom, full-property hover previews, inspection, filters, neighborhood expansion, path highlighting, saved views, and exports.
+
+GitHub: https://github.com/udandeprempvs/tracemind
+Devpost: https://devpost.com/software/tracemind-8gdoqr
+
+CHAPTERS
+0:00 Why memory needs evidence
+0:11 The real Codex task and output
+0:25 The missed worker check
+0:40 The actual correction and 9/9 checks
+0:53 A validated reusable learning
+1:10 Retrieval before the next edit
+1:23 Subscription result and 10/10 checks
+1:37 Explore the persistent Relate graph
+1:51 Hover properties and inspect relationships
+2:04 The benefits: continuity and applicability
+2:22 Try the self-contained demo
+
+The order agent fixed a pre-existing worker flaw. Seeded regression reports separately reproduce it and validate the lesson. Runner reports are separate from the agents' own HTTP sandbox limitations. These archived sessions demonstrate retrieval; they do not establish a measured improvement caused by memory.
+
+UI footage is captured from the actual running dashboard. The graph interaction excerpt is slowed for readability. Narration is AI-generated with OpenAI's Cedar voice. Captions are burned in; the SRT and transcript are included in the repository.
+
+Run locally: npm ci, then npm run dashboard:demo. No API key, new Codex run or separate database server is needed for the bundled demo.
+
+#Relate #Neo4j #MCP #CodingAgents #GraphMemory

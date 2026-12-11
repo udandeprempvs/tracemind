@@ -3,3 +3,6 @@ dist/
 .env
 var/
 .DS_Store
+demo/video-v2/audio/
+demo/video-v2/captures/
+demo/video-v2/build/

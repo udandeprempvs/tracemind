@@ -1,91 +1,151 @@
 1
-00:00:00,000 --> 00:00:04,825
-TraceMind gives coding agents evidence-backed memory. Instead of losing the reason behind
+00:00:00,250 --> 00:00:04,481
+A coding agent can finish a task, and still leave the
 
 2
-00:00:04,825 --> 00:00:09,650
-a fix between sessions, we connect the original finding, correction, validation, and
+00:00:04,481 --> 00:00:08,712
+next session without the reason a fix mattered. TraceMind preserves that
 
 3
-00:00:09,650 --> 00:00:12,465
-later retrieval in a persistent Relate graph.
+00:00:08,712 --> 00:00:10,250
+reason as evidence-backed memory.
 
 4
-00:00:12,465 --> 00:00:17,290
-Judges can clone the public repository, install dependencies, and run the dashboard
+00:00:11,150 --> 00:00:15,653
+Here is a real past Codex coding session. The task is
 
 5
-00:00:17,290 --> 00:00:22,115
-demo. There are no API keys or separate database servers to configure.
+00:00:15,653 --> 00:00:20,156
+immediate order cancellation. TraceMind shows the exact request and the agent's
 
 6
-00:00:22,115 --> 00:00:26,940
-The included graph contains one hundred and twenty-one nodes and one hundred
+00:00:20,156 --> 00:00:24,250
+actual response, so the story starts with what really happened.
 
 7
-00:00:26,940 --> 00:00:28,549
-and twenty-three directed relationships.
+00:00:25,150 --> 00:00:29,728
+The important gap is in the starting delivery worker. It sends
 
 8
-00:00:28,549 --> 00:00:33,374
-Here is the actual running dashboard. The Learning view shows a validated
+00:00:29,728 --> 00:00:34,306
+a notification without checking the order's current state. Updating the order
 
 9
-00:00:33,374 --> 00:00:38,199
-lesson about asynchronous dependencies and side-effect ordering. The correction adds a lifecycle
+00:00:34,306 --> 00:00:38,884
+alone would leave queued and already-claimed jobs able to send unwanted
 
 10
-00:00:38,199 --> 00:00:41,416
-guard before a background worker sends its notification.
+00:00:38,884 --> 00:00:39,300
+notifications.
 
 11
-00:00:41,416 --> 00:00:46,241
-Expand neighbors to follow the stored relationships. A lesson is derived from
+00:00:40,200 --> 00:00:44,809
+Codex fixes that boundary by checking cancellation when the worker executes.
 
 12
-00:00:46,241 --> 00:00:51,066
-a finding, linked to validation, and retrieved by later tasks. Imported and
+00:00:44,809 --> 00:00:49,417
+The recorded diff shows the actual change. A separate runner verifies
 
 13
-00:00:51,066 --> 00:00:55,087
-inferred evidence remain distinguishable, and inferred links retain their uncertainty.
+00:00:49,417 --> 00:00:52,350
+the completed order implementation: nine checks pass.
 
 14
-00:00:55,087 --> 00:00:59,912
-The before-and-after reports show why this matters. The first snapshot fails cancellation
+00:00:53,250 --> 00:00:58,341
+The experience becomes a versioned lesson: re-check lifecycle state before asynchronous
 
 15
-00:00:59,912 --> 00:01:04,738
-checks for queued and claimed work. The corrected snapshot passes those checks.
+00:00:58,341 --> 00:01:03,433
+side effects. The graph keeps the finding, correction, validation, and applicability
 
 16
-00:01:04,738 --> 00:01:09,161
-Source references let you inspect the stored evidence behind each claim.
+00:01:03,433 --> 00:01:08,524
+connected. Seeded regression reports separately reproduce the missed check and validate
 
 17
-00:01:09,161 --> 00:01:13,986
-The Transfer view shows a later subscription-cancellation task retrieving relevant experience and
+00:01:08,524 --> 00:01:09,450
+the lesson.
 
 18
-00:01:13,986 --> 00:01:18,811
-attaching its own checks. This is a historical retrieval, not proof that
+00:01:10,350 --> 00:01:14,078
+Now a fresh subscription-cancellation session starts. It retrieves that same validated
 
 19
-00:01:18,811 --> 00:01:23,234
-the advice caused the result. New tasks still need independent validation.
+00:01:14,078 --> 00:01:17,806
+lesson at log line eleven, explains it at thirteen, and makes
 
 20
-00:01:23,234 --> 00:01:28,059
-Relate runs in single-file mode. The repository includes memory dot R L
+00:01:17,806 --> 00:01:21,533
+its first code edit at fifteen. You can inspect the evidence
 
 21
-00:01:28,059 --> 00:01:32,884
-plus journals and redacted source evidence. Our verification command reopens a copy
+00:01:21,533 --> 00:01:22,550
+behind each step.
 
 22
-00:01:32,884 --> 00:01:37,710
-in two separate processes and checks the live graph API. TraceMind makes
+00:01:23,450 --> 00:01:28,015
+The new implementation adds the corresponding renewal guard. Ten runner checks
 
 23
-00:01:37,710 --> 00:01:39,720
-memory persistent, inspectable, and traceable.
+00:01:28,015 --> 00:01:32,580
+pass, including queued and claimed renewals. The demo preserves the agent's
+
+24
+00:01:32,580 --> 00:01:35,900
+own test limitations alongside the separate passing report.
+
+25
+00:01:36,800 --> 00:01:41,267
+This is the graph behind the story: one hundred twelve nodes
+
+26
+00:01:41,267 --> 00:01:45,733
+and one hundred thirty-six relationships in a persistent Relate database. Expand
+
+27
+00:01:45,733 --> 00:01:50,200
+the viewer, drag and pin nodes, zoom, and follow their connections.
+
+28
+00:01:51,100 --> 00:01:55,160
+Hover to see full properties. Select a node or relationship for
+
+29
+00:01:55,160 --> 00:01:59,221
+a lasting inspector. Search, filter, expand neighbors, and highlight paths. The
+
+30
+00:01:59,221 --> 00:02:03,281
+graph lets you trace advice back to the evidence that supports
+
+31
+00:02:03,281 --> 00:02:03,650
+it.
+
+32
+00:02:04,550 --> 00:02:09,074
+The benefit is continuity. Carry a concrete engineering check into the
+
+33
+00:02:09,074 --> 00:02:13,598
+next task, with its sources and scope intact. These archived sessions
+
+34
+00:02:13,597 --> 00:02:18,121
+demonstrate retrieval, without claiming that memory caused a measured improvement. You
+
+35
+00:02:18,121 --> 00:02:21,000
+can judge the advice from its evidence.
+
+36
+00:02:21,900 --> 00:02:26,205
+Clone the repository, run the bundled demo, and explore the saved
+
+37
+00:02:26,205 --> 00:02:30,510
+sessions without an API key or a separate database server. TraceMind:
+
+38
+00:02:30,510 --> 00:02:33,250
+learning you can trace, and carry forward.

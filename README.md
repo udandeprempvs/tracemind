@@ -8,13 +8,27 @@ Coding agents can repeat mistakes when the next session loses the evidence behin
 
 The included synthetic commerce example concerns lifecycle changes and asynchronous workers: cancelling a record must also prevent queued or claimed jobs from creating unwanted side effects. The graph connects sessions to tasks/actions, findings to their supporting evidence, lessons to their corrections and checks, and later tasks to retrieved lessons.
 
+## Follow the story
+
+The default React walkthrough uses actual past Codex coding sessions:
+
+**Order task and output → missing worker check → actual correction → validated learning → retrieval before the next session edits → subscription result.**
+
+The first implementation has a separate **9/9 passing** order report. The next coding log records lesson retrieval at line **11**, explanation at **13**, and its first edit at **15**, followed by a separate **10/10 passing** subscription report.
+
+The benefit is inspectable continuity: understand the source of a fix, carry an actionable check forward, and judge applicability from the learning's scope and evidence. These are archived demonstrations of retrieval, not a measured causal improvement claim.
+
+The graph is part of the walkthrough. Open **Expand graph** to drag/pin nodes, pan and zoom, hover for full properties, inspect relationships, search/filter records, expand neighborhoods, highlight paths, and save or export a view.
+
+![Interactive graph explorer](demo/screenshots/graph-explorer.png)
+
 ## How it uses Relate
 
-- **Mode: single file.** The native Relate graph is `demo/store/memory.rl`, inside a directory containing its durable journal, redacted evidence and operation history.
+- **Mode: single file.** The native Relate graph is `demo/coding-story-store/memory.rl`, inside a directory containing its durable journal, redacted evidence and operation history.
 - **Why this mode:** judges can inspect a real graph file, run locally without a database server, and reopen the same graph after restarting. Runtime uses an isolated copy to preserve the bundled evidence.
 - **What the graph models:** Session, Task, Action, Artifact, Context, Finding, Outcome, Validation and Learning nodes, with directed relationships including `HAS_TASK`, `HAS_ACTION`, `DERIVED_FROM`, `RESOLVES`, `VALIDATED_BY` and `RETRIEVED`. Inferred relationships retain their provenance and uncertainty.
 
-This is an executable integration with `@relate/relate`: `IngestionService` opens `Database.open(.../memory.rl)`, projects the durable journal using graph queries, checkpoints the database and serves real graph reads. The demo contains **121 nodes and 123 relationships**, a lesson with two versions, supporting validation and a later retrieval. See [store provenance](demo/README.md).
+This is an executable integration with `@relate/relate`: `IngestionService` opens `Database.open(.../memory.rl)`, projects the durable journal using graph queries, checkpoints the database and serves real graph reads. The demo contains **112 nodes and 136 relationships**, a lesson with two versions, supporting validation and a later retrieval. See [store provenance](demo/README.md).
 
 ## Setup and run
 
@@ -27,7 +41,7 @@ npm ci
 npm run dashboard:demo
 ```
 
-Open [the dashboard](http://127.0.0.1:4310). You should see **121 stored nodes / 123 directed edges**. Choose **Learning** to inspect the validated lesson, click **Expand neighbors** to follow its graph, and open a **Source** reference to read stored evidence. Choose **Transfer** to inspect historical retrieval and attached checks. Stop with Ctrl-C; running the same command again reopens the persistent working copy.
+Open [the dashboard](http://127.0.0.1:4310). You should see **112 stored nodes / 136 directed edges**. Follow the default **Story** chapters: the real order-cancellation task and Codex output, the worker’s missed state check, the actual correction, the validated lesson, then retrieval before editing in a new subscription session. The graph canvas supports story connections, all stored nodes, pan, zoom, expansion and source inspection. Stop with Ctrl-C; running the same command again reopens the persistent working copy.
 
 To verify the submission automatically:
 
@@ -44,11 +58,11 @@ If port 4310 is busy, choose another port: `TRACEMIND_HTTP_PORT=4311 npm run das
 
 | Path | Purpose |
 | --- | --- |
-| `demo/store/memory.rl` | Included persistent native Relate graph |
-| `demo/store/journal/` | Durable imported events |
-| `demo/store/operations/` | Learning versions and retrieval audit |
-| `demo/store/evidence/` | Redacted source material, accessible without original source files |
-| `var/hackathon-demo/` | Ignored working copy created on first demo startup and reused on restart |
+| `demo/coding-story-store/memory.rl` | Included persistent native Relate graph |
+| `demo/coding-story-store/journal/` | Durable imported events |
+| `demo/coding-story-store/operations/` | Learning versions and retrieval audit |
+| `demo/coding-story-store/evidence/` | Redacted source material, accessible without original source files |
+| `var/coding-story-demo/` | Ignored working copy created on first demo startup and reused on restart |
 
 The original paths visible inside historical records are provenance, not setup requirements. The judge demo neither opens those paths nor re-runs their original validation commands.
 
@@ -62,8 +76,8 @@ Live analysis requires your own provider credentials and configured project root
 
 ## Demo and submission
 
-[Watch the 1:40 demo video](https://youtu.be/LCf851tG1MY) · [Download MP4](demo/tracemind-demo.mp4) · [Captions](demo/tracemind-demo.srt)
+[Watch the 1:57 submission demo](https://youtu.be/oMFhz5WI6nw) · [Download MP4](demo/tracemind-submission.mp4) · [Captions](demo/tracemind-submission.srt) · [Extended 2:34 walkthrough](https://youtu.be/XOA5BpQzMyY)
 
 [Devpost-ready description and checklist](docs/hackathon-submission.md) · [video storyboard and narration](docs/demo-video.md).
 
-The dashboard reads persisted historical evidence through a running Relate service. The source session in this fixture is an echo probe; commerce reports and revision comparisons are separately linked evidence. The transfer view records retrieval and attached checks; it does not establish that advice caused the result. A validated source lesson does not certify a new task or external payment concurrency.
+The dashboard reads persisted historical evidence through a running Relate service. The source is the archived December 10 order-cancellation coding session with its exact task, source inspection, edits and final response. Codex fixed the starting worker correctly; separately archived seeded regression reports isolate the missed check and validate the lesson. The transfer view records retrieval and attached checks; it does not establish that advice caused the result. A validated source lesson does not certify a new task or external payment concurrency.

@@ -4,49 +4,60 @@
 TraceMind
 
 ## Tagline
-Evidence-backed memory for coding agents, powered by a persistent Relate graph.
+Carry engineering lessons into the next coding session, with graph evidence you can inspect.
 
-## Inspiration / use case
-A coding agent may finish one task and forget why a particular fix mattered by its next session. A summary alone loses the relationships between the original failure, the correction, its validation and the conditions where the lesson applies. TraceMind makes those relationships inspectable and reusable.
+## Inspiration
+A coding session can produce a useful fix while losing the reason that fix mattered by the next task. A plain summary rarely preserves the links between the source code, the correction, its checks and the conditions where the learning applies. We wanted coding agents and developers to carry that context forward together.
 
 ## What it does
-TraceMind imports explicit session evidence, models findings and corrections, records versioned lessons, and retrieves relevant validated experience for a later task. Its dashboard lets a judge move from a lesson to its graph neighborhood, linked validation reports and redacted source excerpts.
+TraceMind turns archived coding experience into evidence-backed memory in a persistent Relate graph. The React demo follows a complete story using real past Codex coding sessions. You can explore the story without running Codex again or filling in a new task.
 
-The bundled synthetic commerce example explores lifecycle changes and asynchronous dependencies: cancellation must also account for queued or claimed workers that could still create side effects. Sessions connect to tasks and actions; findings connect to evidence; lessons connect to corrections and validation; later tasks connect to retrieved lessons.
+1. **Start with the real task and output.** The first session implements immediate order cancellation. The walkthrough shows the retained request and Codex's actual response.
+2. **Inspect the missed worker check.** The source delivery worker sends a notification without reading the order's current lifecycle state. Saving cancellation alone would leave queued or already-claimed delivery jobs able to create unwanted side effects.
+3. **See the actual correction.** Codex adds a cancellation check at worker execution. Its recorded diff is visible, and a separate runner verifies the completed order implementation with **9/9 checks passing**.
+4. **Persist the learning.** A candidate lesson becomes validated version 2, linked to the finding, correction, applicability and validation. Separately archived seeded regression reports isolate and reproduce the worker defect.
+5. **Follow it into a new session.** A subscription-cancellation coding session retrieves that same lesson at log line **11**, explains it at line **13**, and makes its first file edit at line **15**. Its final response and separate **10/10 passing runner checks** close the loop.
 
-## How we built it / Relate usage
-A TypeScript MCP service uses `@relate/relate` directly to open a persistent single-file graph, execute node and relationship queries and checkpoint its state. The graph is `demo/store/memory.rl`. Companion journals, operation history and redacted evidence make the graph explainable and recoverable. Single-file mode keeps setup local and makes the persistent graph easy for judges to inspect.
+## Why it is useful
+- **Understand what happened:** move from the task and output to the actual source, diff and checks.
+- **Carry a concrete check forward:** give the next task a relevant reminder about lifecycle transitions and asynchronous side effects.
+- **Inspect why advice applies:** follow the learning's sources, version, scope and unresolved assumptions instead of losing them in a disconnected summary.
+- **Explore without rerunning the demo:** the bundled sessions, redacted sources and retrieval audits are already stored locally.
 
-A React dashboard reads the actual running service. The five MCP tools are `ingest_session`, `analyze_session`, `record_learning`, `get_relevant_experience` and `explain_learning`. The bundled demo needs no API key or separate database server.
+## The graph is visible and interactive
+The bundled graph contains **112 nodes and 136 directed relationships**. A graph explorer makes the evidence visible: drag and pin nodes, pan, zoom, fit the scene, and open a large modal. Hover over nodes and relationships for full properties, or select them for a persistent inspector.
+
+Search identifiers and properties, filter node labels and relationship types, expand or collapse neighborhoods in either direction, select multiple nodes, and highlight a shortest path. The explorer also includes layouts, a minimap, a table view, saved browser views, and SVG/JSON exports. Scene changes do not modify the stored evidence. Inferred relationships remain dashed and retain their provenance and uncertainty.
+
+## How we built it
+A TypeScript MCP service uses `@relate/relate` directly in **single-file mode**. The native graph is `demo/coding-story-store/memory.rl`. Its durable journals, operation history and redacted evidence keep the graph recoverable and explainable after restart.
+
+The five MCP tools are `ingest_session`, `analyze_session`, `record_learning`, `get_relevant_experience` and `explain_learning`. Sessions connect to tasks and actions; findings derive from evidence; learning versions link to corrections and validation; later tasks connect to the lessons they retrieved. React and Vite provide the guided frontend and read-only graph explorer.
+
+The bundled demo needs **no API key, Codex login or separate database server**. Clone the repository, run `npm ci`, then `npm run dashboard:demo`. `npm run verify:submission` reopens the native graph in separate processes and verifies persistence, HTTP delivery, source reads and the coding story. `npm test` covers the evidence API and graph exploration helpers.
 
 ## Challenges and what we learned
-Preserving provenance matters as much as retrieval. Imported records, inferred links, validation reports and later outcomes need distinct evidence trails. TraceMind keeps those distinctions visible, versions lessons and abstains when structured applicability does not match. We also made the judge path independent of the original machine and verified the graph survives a process restart.
+The difficult part is maintaining a coherent story without inventing evidence. The order agent fixed the starting worker correctly, so we show that source and its actual diff rather than attributing an unobserved failure to Codex. Seeded reproduction, live coding logs and independently executed runner reports have different roles and stay explicitly identified.
+
+We also learned that memory needs an interface for investigation. Complete properties, source links, directed relationships and a usable graph canvas make the stored learning understandable to a person as well as retrievable by an agent.
 
 ## Accomplishments
-A running native Relate integration, an inspectable persistent graph with 121 nodes and 123 directed relationships, source-linked learning history, a read-only dashboard and a standalone verification command that checks persistence and HTTP graph delivery.
+A complete task-to-learning-to-next-session walkthrough, a native persistent Relate graph, a full-property graph explorer, a self-contained local demo, and automated restart and evidence checks. The second coding log visibly proves retrieval and explanation happened before its first recorded file edit.
 
-## Limitations
-The bundled source CLI session is an echo probe; commerce reports and revision comparisons are separately linked evidence. The transfer view shows historical retrieval and attached checks, not proof that advice caused an improvement. One synthetic fixture does not establish consistent improvement or safety for external payment concurrency.
+## Scope and limitations
+This is a synthetic local commerce fixture using real archived coding sessions. The worker flaw was pre-existing; Codex corrected it. Seeded regression evidence validates the worker lesson separately. The agent responses preserve their own HTTP sandbox limitations alongside separate runner checks. Retrieval is demonstrated; consistent improvement caused by memory, new-domain policy and external-payment concurrency are not established by this demo.
 
 ## What's next
-Expand to more real coding sessions, evaluate repeated controlled comparisons and improve applicability checks while keeping every retrieved lesson traceable to evidence.
+Evaluate more independent real coding sessions and a same-advice text baseline, improve applicability checks, and keep every learning traceable as the graph grows.
 
 ## Built with
 TypeScript, Relate, Model Context Protocol, React, Vite, Node.js.
 
 ## Links
 - Public repository: https://github.com/udandeprempvs/tracemind
-- Demo video: https://youtu.be/LCf851tG1MY (local copy: `demo/tracemind-demo.mp4`).
+- Devpost project: https://devpost.com/software/tracemind-8gdoqr
+- Submission 1:57 video: https://youtu.be/oMFhz5WI6nw (local copy: `demo/tracemind-submission.mp4`).
+- Extended 2:34 walkthrough and setup: https://youtu.be/XOA5BpQzMyY.
 
-## Submission checklist
-- [x] Project description, use case and relationships documented.
-- [x] Standalone setup/run instructions in README.
-- [x] Persistent native Relate file and evidence bundled.
-- [x] Running Relate graph and restart/HTTP checks implemented.
-- [x] Public repository uploaded and verified.
-- [x] Required GitHub topic `relate` verified; recommended `relate-neo4j-hackathon` verified.
-- [x] Finished 1:40 narrated video reviewed.
-- [x] Hosted video URL added to Devpost; project story, technologies and repository link saved.
-- [x] Project submitted to the Relate by Neo4j Hackathon on 11 December 2026.
-
-Devpost confirmed “Project submitted!” on 11 December 2026. Project page: https://devpost.com/software/tracemind-8gdoqr
+## Submission status
+The project was submitted to the Relate by Neo4j Hackathon on 11 December 2026. This refresh updates the story, interactive graph explorer, repository and narrated walkthrough while retaining the original evidence boundaries.

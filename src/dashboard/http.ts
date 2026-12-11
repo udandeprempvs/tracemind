@@ -24,6 +24,8 @@ export function dashboardServer(service:DashboardService,projects:string[],asset
         if(p.length===3)result=service.overview(project);
         else if(p.length===5&&p[3]==='sessions')result=service.session(project,p[4]!);
         else if(p.length===5&&p[3]==='learnings')result=service.learning(project,p[4]!,url.searchParams.has('version')?integer('version',1,100000):undefined);
+        else if(p.length===4&&p[3]==='story')result=service.story(project);
+        else if(p.length===4&&p[3]==='graph')result=service.projectGraph(project);
         else if(p.length===4&&p[3]==='transfers')result=service.transfers(project);
         else if(p.length===5&&p[3]==='nodes')result=service.node(project,p[4]!);
         else if(p.length===5&&p[3]==='graph')result=service.nearby(project,p[4]!,integer('depth',1,2));

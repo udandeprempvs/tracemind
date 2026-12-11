@@ -1,13 +1,21 @@
-TraceMind gives coding agents evidence-backed memory. Instead of losing the reason behind a fix between sessions, we connect the original finding, correction, validation, and later retrieval in a persistent Relate graph.
+A coding agent can finish a task, and still leave the next session without the reason a fix mattered. TraceMind preserves that reason as evidence-backed memory.
 
-Judges can clone the public repository, install dependencies, and run the dashboard demo. There are no API keys or separate database servers to configure. The included graph contains one hundred and twenty-one nodes and one hundred and twenty-three directed relationships.
+Here is a real past Codex coding session. The task is immediate order cancellation. TraceMind shows the exact request and the agent's actual response, so the story starts with what really happened.
 
-Here is the actual running dashboard. The Learning view shows a validated lesson about asynchronous dependencies and side-effect ordering. The correction adds a lifecycle guard before a background worker sends its notification.
+The important gap is in the starting delivery worker. It sends a notification without checking the order's current state. Updating the order alone would leave queued and already-claimed jobs able to send unwanted notifications.
 
-Expand neighbors to follow the stored relationships. A lesson is derived from a finding, linked to validation, and retrieved by later tasks. Imported and inferred evidence remain distinguishable, and inferred links retain their uncertainty.
+Codex fixes that boundary by checking cancellation when the worker executes. The recorded diff shows the actual change. A separate runner verifies the completed order implementation: nine checks pass.
 
-The before-and-after reports show why this matters. The first snapshot fails cancellation checks for queued and claimed work. The corrected snapshot passes those checks. Source references let you inspect the stored evidence behind each claim.
+The experience becomes a versioned lesson: re-check lifecycle state before asynchronous side effects. The graph keeps the finding, correction, validation, and applicability connected. Seeded regression reports separately reproduce the missed check and validate the lesson.
 
-The Transfer view shows a later subscription-cancellation task retrieving relevant experience and attaching its own checks. This is a historical retrieval, not proof that the advice caused the result. New tasks still need independent validation.
+Now a fresh subscription-cancellation session starts. It retrieves that same validated lesson at log line eleven, explains it at thirteen, and makes its first code edit at fifteen. You can inspect the evidence behind each step.
 
-Relate runs in single-file mode. The repository includes memory dot R L plus journals and redacted source evidence. Our verification command reopens a copy in two separate processes and checks the live graph API. TraceMind makes memory persistent, inspectable, and traceable.
+The new implementation adds the corresponding renewal guard. Ten runner checks pass, including queued and claimed renewals. The demo preserves the agent's own test limitations alongside the separate passing report.
+
+This is the graph behind the story: one hundred twelve nodes and one hundred thirty-six relationships in a persistent Relate database. Expand the viewer, drag and pin nodes, zoom, and follow their connections.
+
+Hover to see full properties. Select a node or relationship for a lasting inspector. Search, filter, expand neighbors, and highlight paths. The graph lets you trace advice back to the evidence that supports it.
+
+The benefit is continuity. Carry a concrete engineering check into the next task, with its sources and scope intact. These archived sessions demonstrate retrieval, without claiming that memory caused a measured improvement. You can judge the advice from its evidence.
+
+Clone the repository, run the bundled demo, and explore the saved sessions without an API key or a separate database server. TraceMind: learning you can trace, and carry forward.
